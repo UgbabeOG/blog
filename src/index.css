@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-bento-bg: #050505;
+  --color-bento-card: #111111;
+  --color-bento-border: #262626;
+  --color-bento-accent: #2563eb;
+  --color-bento-muted: #a1a1aa;
+}
+
+@layer base {
+  body {
+    @apply bg-bento-bg text-white antialiased;
+  }
+}
+
+@layer components {
+  .blog-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .glass-panel {
+    @apply bg-bento-card/70 backdrop-blur-md border border-bento-border;
+  }
+
+  .tech-card {
+    @apply relative overflow-hidden transition-all duration-300 border border-bento-border bg-bento-card hover:border-bento-accent/50;
+  }
+  
+  .h1-display {
+    @apply font-display text-5xl md:text-7xl font-bold tracking-tight leading-tight;
+  }
+
+  .bento-grid-layout {
+    @apply grid gap-4 grid-cols-12 grid-rows-[0.5fr_1fr_1fr_1fr_1fr_1fr_1fr_1fr_1fr_1fr_1fr_1fr];
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-bento-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-bento-border rounded-full hover:bg-bento-muted/50 transition-colors;
+}
