@@ -1,0 +1,60 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Post {
+  id             String    @id @default(uuid())
+  slug           String    @unique
+  title          String
+  subtitle       String?
+  summary        String?
+  content        String
+  heroImage      String?
+  status         String    @default("draft") // draft or published
+  categoryId     String
+  category       Category  @relation(fields: [categoryId], references: [id])
+  tags           String?   // comma separated
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String?
+  posts       Post[]
+}
+
+model Trend {
+  id             String   @id @default(uuid())
+  topic          String
+  keyword        String
+  category       String
+  trendLevel     Int
+  suggestedTitle String?
+  createdAt      DateTime @default(now())
+}
+
+model RSSSource {
+  id       String  @id @default(uuid())
+  name     String
+  url      String
+  category String?
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  subscribedAt DateTime @default(now())
+}
